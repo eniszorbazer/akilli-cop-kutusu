@@ -1,0 +1,29 @@
+AKILLI ÇÖP KUTUSU - BASKI DOSYALARI (26.12.2026)
+Bambu Lab A1, PLA veya PETG, 0,4 mm nozul
+
+PARÇA                         YÖN                         AYAR
+elektronik_kutusu_govde.stl   tabanı aşağı                0,2 mm, 3 duvar, %15-20 doluluk, destek yok
+elektronik_kutusu_kapak.stl   dış yüzü aşağı (hazır)      0,2 mm, 3 duvar, %15-20, destek yok
+servo_tutucu.stl              plaka aşağı                 0,2 mm, 4 duvar, %30-40, destek yok
+kol_14mm.stl                  düz yatık                   0,12-0,16 mm, 4 duvar, %50+, destek yok
+cubuk_99mm.stl                yan yatık                   0,2 mm, 4 duvar, %30+, alt gözün altına destek (tree)
+
+STEP dosyaları SolidWorks'te düzenlemek için (kapak STEP'i takılı konumda, STL'si baskı için ters çevrili).
+
+VİDA VE MALZEME
+- Kutu kapağı: 3 x M3x12 (köşe direklerine)
+- Kutu -> kova: 4 x M3 + somun + pul (kulaklardaki oval deliklerden)
+- DC jak: 1 kablo bağı 2,5 mm (kaidenin altındaki tünelden)
+- S1: kendi pulu ve somunu (Ø12,2 delik)
+- Servo -> tutucu: 4 x M3x12-16 (flanşlardan bloklara)
+- Tutucu -> kova: 4 x M3 + somun + büyük pul (içeriden), oval deliklerle ±5 mm ayar
+- Kol <-> çubuk: 1 x M3x12 + 2 somun (kontra, çubuk serbest dönmeli)
+- Kol -> servo çarkı: 2 küçük vida (Ø1,2 delikler; mil merkezinden 4 ve 10 mm)
+
+YERLEŞİM (montaj dosyasında görülebilir)
+- Servo mili: kovanın üst kenarından ~107 mm aşağıda, duvardan 13,85 mm dışarıda
+- Kol duvardan dışarı bakar: kapalıda ~28° aşağı, açıkta ~28° yukarı (toplam ~55°)
+- Çubuğun çatalı yuvanın tam hizasında
+- Pedal çubuğunu çıkar (servoyu zorla döndürür)
+
+ESKİ "Servo Kapak Mekanizması" sayfasındaki kol/çubuk/braket dosyaları artık kullanılmıyor.

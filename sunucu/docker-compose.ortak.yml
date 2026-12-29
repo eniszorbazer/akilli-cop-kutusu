@@ -1,0 +1,13 @@
+# 80/443'ü aynı sunucudaki başka bir sitenin Caddy'si kullanıyorsa: bizim Caddy kapanır, backend o sitenin ağına katılır.
+# .env'e eklenir: COMPOSE_FILE=docker-compose.yml:docker-compose.ortak.yml  ve  ORTAK_AG=site_dis
+services:
+  backend:
+    networks:
+      default: {}
+      ortak: { aliases: [cop-backend] }
+  caddy:
+    profiles: [kapali]
+networks:
+  ortak:
+    external: true
+    name: ${ORTAK_AG:?sitenin docker agi}

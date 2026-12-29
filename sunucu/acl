@@ -1,0 +1,12 @@
+# Kutu yalnızca kendi konularını kullanabilir
+user kutu-1
+topic write kutu/1/doluluk
+topic write kutu/1/olay
+topic write kutu/1/durum
+topic read kutu/1/komut
+
+user backend
+topic read kutu/+/doluluk
+topic read kutu/+/olay
+topic read kutu/+/durum
+topic write kutu/+/komut

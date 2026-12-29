@@ -1,0 +1,4 @@
+# HTTPS sertifikasını Caddy kendisi alır ve yeniler.
+{$API_SITE} {
+	reverse_proxy backend:8080
+}

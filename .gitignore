@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+*.exe
+*.apk
+firmware/test/*.out
+firmware/servo_acilari.txt
+# Wi-Fi şifresi içerir; örneği firmware/ayarlar.ornek.h
+firmware/akilli_cop_kutusu/ayarlar.h
+# sunucu/kur.sh üretir; parola, sertifika ve API anahtarı içerir
+firmware/akilli_cop_kutusu/sunucu_ayar.h
+sunucu/.env
+sunucu/gizli/
+sunucu/uretilen/
+mobil/.env

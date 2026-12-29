@@ -1,0 +1,45 @@
+# Sanal sunucu kurulumu. Önce: bash kur.sh SUNUCU_IP   (adımlar: KURULUM.md)
+# İnternete açık portlar: 8883 (MQTT, TLS + parola), 80 ve 443 (HTTPS). Veritabanı dışarı açılmaz.
+name: akilli-cop
+
+x-gunluk: &gunluk
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: "10m", max-file: "3" } }
+
+services:
+  mosquitto:
+    <<: *gunluk
+    image: eclipse-mosquitto:2
+    ports: ["8883:8883"]
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./gizli/mosquitto:/gizli:ro
+  postgres:
+    <<: *gunluk
+    image: postgres:16
+    environment: { POSTGRES_USER: cop, POSTGRES_PASSWORD: "${DB_PASS:?once kur.sh calistirin}", POSTGRES_DB: cop }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+  backend:
+    <<: *gunluk
+    build: ../backend
+    environment:
+      DATABASE_URL: postgres://cop:${DB_PASS}@postgres:5432/cop?sslmode=disable
+      MQTT_URL: tcp://mosquitto:1883
+      MQTT_USER: backend
+      MQTT_PASS: ${MQTT_BACKEND_PASS:?once kur.sh calistirin}
+      API_KEY: ${API_KEY:?once kur.sh calistirin}
+    ports: ["127.0.0.1:8080:8080"] # yalnızca sunucunun içinden; dışarıya caddy açar
+    depends_on: [mosquitto, postgres]
+  caddy:
+    <<: *gunluk
+    image: caddy:2-alpine
+    environment: { API_SITE: "${API_SITE:?once kur.sh calistirin}" }
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+    depends_on: [backend]
+
+volumes:
+  pgdata:
+  caddy:
