@@ -6,7 +6,7 @@
 // kapak, kilit ve uyarı çalışmaya devam eder. İki taraf sadece kuyruklarla konuşur.
 //
 // MQTT konuları
-//   kutu/1/doluluk  -> {"yuzde":46,"mesafe":20.3,"kilit":false,"kapak":false,"esik":80,"rssi":-61}
+//   kutu/1/doluluk  -> {"yuzde":25,"mesafe":20.3,"kilit":false,"kapak":false,"esik":80,"rssi":-61}
 //   kutu/1/olay     -> {"olay":"kapak_acildi"}
 //   kutu/1/durum    -> cevrimici / cevrimdisi (LWT)
 //   kutu/1/komut    <- {"komut":"ac"} | "kapat" | "kilitle" | "kilit_ac" | {"komut":"esik","deger":85}
